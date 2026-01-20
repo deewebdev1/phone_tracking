@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Tracking Training</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#0d0d0f; color:#fff; line-height:1.6; scroll-behavior:smooth; overflow-x:hidden;}
+    a {text-decoration:none; color:inherit;}
+    section {padding:80px 20px;}
+    .container {max-width:1200px; margin:0 auto;}
+    h1,h2,h3 {margin-bottom:20px;}
+    p {margin-bottom:15px;}
+    .text-center{text-align:center;}
+    .btn{padding:15px 30px; border:none; border-radius:50px; cursor:pointer; font-weight:bold; font-size:18px; transition: all 0.3s ease;}
+    .btn-green{background: linear-gradient(90deg,red,darkred); color:whitesmoke;}
+    .btn-green:hover{transform:scale(1.05); box-shadow:0 0 20px red;}
+
+    /* ===== HEADER ===== */
+    header{
+      position:fixed; top:0; left:0; width:100%; background:#111; padding:15px 40px; z-index:1000; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,0.7);
+    }
+    header .brand{font-weight:bold; font-size:1.5rem; color:red;}
+    header .cta-btn{padding:10px 25px; font-weight:bold; background: linear-gradient(90deg,darkred,red); color:whitesmoke; border-radius:50px;}
+    header .cta-btn:hover{transform:scale(1.05); box-shadow:0 0 15px red;}
+
+    /* ===== SCROLL PROGRESS ===== */
+    #progress-container{position:fixed; right:0; top:0; width:5px; height:100vh; background:rgba(255,255,255,0.1); z-index:999;}
+    #progress-bar{width:100%; height:0; background:darkred; transition:height 0.25s ease;}
+
+    /* ===== HERO ===== */
+    #hero{display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; text-align:center; padding-top:100px;}
+    #hero h1{font-size:3rem; margin-bottom:20px; color:red; opacity:0; transform:translateY(50px);}
+    #hero p{font-size:1.3rem; max-width:700px; margin-bottom:30px; opacity:0; transform:translateY(50px);}
+    #hero .btn{opacity:0; transform:translateY(50px);}
+
+    /* ===== GLASS CARDS ===== */
+    .cards{display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:40px;}
+    .card{
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius:15px;
+      padding:25px;
+      flex:1 1 250px;
+      max-width:300px;
+      text-align:center;
+      transition:all 0.3s ease;
+      opacity:0;
+      transform:translateY(50px);
+    }
+    .card:hover{transform:translateY(-10px); box-shadow:0 0 25px red;}
+    .card h3{margin-bottom:10px; color:red;}
+    .card p{font-size:0.95rem;}
+    .card i{font-size:2rem; margin-bottom:15px; color:red;}
+
+    /* ===== WHO THIS IS FOR ===== */
+    .who{display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:30px;}
+    .who .badge{
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      padding:20px;
+      border-radius:15px;
+      min-width:180px;
+      text-align:center;
+      color:white;
+      font-weight:bold;
+      cursor:default;
+      opacity:0;
+      transform:translateY(50px);
+      transition:all 0.3s ease;
+    }
+    .who .badge i{font-size:2rem; margin-bottom:10px; display:block;}
+    .who .badge:hover{transform:scale(1.05); box-shadow:0 0 15px red;}
+
+    /* ===== CTA ===== */
+    #cta h2, #cta p{opacity:0; transform:translateY(50px);}
+    #cta .btn{opacity:0; transform:translateY(50px);}
+
+    /* ===== FOOTER ===== */
+    footer{padding:30px 0; background:#111; color:#666; text-align:center;}
+
+    @media(max-width:768px){
+      #hero h1{font-size:2rem;}
+      #hero p{font-size:1rem;}
+      .cards{flex-direction:column; align-items:center;}
+    }
+
+    /* ===== NETWORK BG ===== */
+    #network-bg {position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background:#0d0d0f;}
+
+  </style>
+</head>
+<body>
+  <!-- BACKGROUND -->
+  <canvas id="network-bg"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">Phone Tracking</div>
+    <a href="https://chat.whatsapp.com/CstUPasEs254m2ARme4uys" class="cta-btn">Join Training Now</a>
+  </header>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+<br> <br>
+<!-- HERO -->
+<section id="hero">
+  <div class="container text-center">
+    <h1 class="animated">LEARN PHONE TRACKING — TURN SKILLS INTO CASH! 🔥</h1>
+
+    <p class="animated">In today’s digital world, lost phones, stolen devices, and misplaced laptops are everyday problems.</p>
+
+    <p class="animated">What if you had a valuable, in-demand skill that helps people recover their devices legally and ethically, while you earn from it?</p>
+
+    <p class="animated">This training introduces you to phone, tablet, and laptop tracking skills using approved tools, security features, and consent-based methods.</p>
+
+    <p class="animated">It’s designed for people who want to build a legitimate tech service that solves real problems.</p>
+
+    <a href="https://chat.whatsapp.com/CstUPasEs254m2ARme4uys" class="btn btn-green animated">Join Training Now</a>
+  </div>
+</section>
+
+  <!-- WHAT YOU'LL LEARN -->
+  <section id="learn">
+    <div class="container text-center">
+      <h2 class="animated">What You'll Learn</h2>
+      <div class="cards">
+        <div class="card animated"><i class="fas fa-mobile-alt"></i><h3>Device Tracking</h3><p>Learn how phones, tablets & laptops work and how to track them properly.</p></div>
+        <div class="card animated"><i class="fas fa-shield-alt"></i><h3>Security Tools</h3><p>Use built-in device security & location tools the right way.</p></div>
+        <div class="card animated"><i class="fas fa-user-check"></i><h3>Recovery Assistance</h3><p>Help clients recover lost or stolen devices with their consent.</p></div>
+        <div class="card animated"><i class="fas fa-lock"></i><h3>Account Safety</h3><p>Protect devices, data, and accounts while offering professional support.</p></div>
+        <div class="card animated"><i class="fas fa-coins"></i><h3>Turn Skill Into Income</h3><p>Generate up to ₦200k per month offering recovery & support services.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO THIS IS FOR -->
+  <section id="who">
+    <div class="container text-center">
+      <h2 class="animated">Who This Training Is For</h2>
+      <div class="who">
+        <div class="badge animated"><i class="fas fa-user-graduate"></i><p>Students & Beginners</p></div>
+        <div class="badge animated"><i class="fas fa-briefcase"></i><p>Hustlers</p></div>
+        <div class="badge animated"><i class="fas fa-lightbulb"></i><p>Skill Seekers</p></div>
+        <div class="badge animated"><i class="fas fa-shield-alt"></i><p>Cybersecurity Enthusiasts</p></div>
+      </div>
+    </div>
+  </section>
+  
+  
+  <!-- FLYER IMAGE SECTION -->
+<section id="flyer-section">
+  <div class="container text-center">
+    <div class="flyer-wrapper">
+      <canvas id="flyer-canvas"></canvas>
+      <img src="track.jpg" alt="Training Flyer" class="flyer-img">
+    </div>
+  </div>
+</section>
+
+<style>
+  #flyer-section {position:relative; margin:50px 0; height:450px;}
+  .flyer-wrapper {position:relative; width:100%; height:100%;}
+  #flyer-canvas {
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    z-index:1; /* behind image */
+  }
+  .flyer-img {
+    position:relative;
+    z-index:2;
+    max-width:80%;
+    max-height:100%;
+    border-radius:15px;
+    box-shadow: 0 0 25px rgba(255,0,0,0.7); /* red glow around flyer */
+    animation: glow 2s infinite alternate;
+  }
+
+  /* subtle glowing animation */
+  @keyframes glow {
+    0% {box-shadow: 0 0 20px rgba(255,0,0,0.6);}
+    50% {box-shadow: 0 0 35px rgba(255,0,0,0.9);}
+    100% {box-shadow: 0 0 20px rgba(255,0,0,0.6);}
+  }
+</style>
+
+
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container text-center">
+      <h2 class="animated">Start Your Phone Tracking Service Today</h2>
+      <p class="animated">Learn the skill, help clients, and start earning legally and ethically.</p> <br>
+      <a href="https://chat.whatsapp.com/CstUPasEs254m2ARme4uys" class="btn btn-green animated">Join Training Now</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Training is strictly for legal and ethical device recovery methods.
+  </footer>
+
+  <script>
+    // ===== SCROLL PROGRESS =====
+    window.addEventListener('scroll', function() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      document.getElementById('progress-bar').style.height = scrollPercent + '%';
+    });
+
+    // ===== SLIDE-IN ANIMATIONS =====
+    const animatedItems = document.querySelectorAll('.animated');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateX(0) translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.2});
+    animatedItems.forEach(item => observer.observe(item));
+
+    // ===== NETWORK BACKGROUND =====
+    const canvas = document.getElementById('network-bg');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const nodes = [];
+    const numNodes = 50;
+    for (let i = 0; i < numNodes; i++) {
+      nodes.push({x:Math.random()*width, y:Math.random()*height, vx:(Math.random()-0.5)*0.5, vy:(Math.random()-0.5)*0.5, radius:2+Math.random()*2});
+    }
+    function animate() {
+      ctx.clearRect(0,0,width,height);
+      for(let i=0;i<numNodes;i++){
+        const a=nodes[i];
+        for(let j=i+1;j<numNodes;j++){
+          const b=nodes[j];
+          const dist=Math.hypot(a.x-b.x, a.y-b.y);
+          if(dist<120){
+            ctx.strokeStyle = 'rgba(255,0,0,0.15)'; // red lines, 15% opacity
+            ctx.lineWidth=1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      nodes.forEach(n=>{
+        n.x+=n.vx; n.y+=n.vy;
+        if(n.x<0||n.x>width) n.vx*=-1;
+        if(n.y<0||n.y>height) n.vy*=-1;
+        ctx.fillStyle = 'rgba(255,0,0,0.2)'; // red circles, 20% opacity
+        ctx.beginPath();
+        ctx.arc(n.x,n.y,n.radius,0,Math.PI*2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+    window.addEventListener('resize',()=>{
+      width=canvas.width=window.innerWidth;
+      height=canvas.height=window.innerHeight;
+    });
+  </script>
+  
+  <script>// ===== FLYER CANVAS ANIMATION =====
+const flyerCanvas = document.getElementById('flyer-canvas');
+const fctx = flyerCanvas.getContext('2d');
+let fw = flyerCanvas.width = flyerCanvas.offsetWidth;
+let fh = flyerCanvas.height = flyerCanvas.offsetHeight;
+
+const lines = [];
+const numLines = 40;
+for(let i=0;i<numLines;i++){
+  lines.push({
+    x: Math.random()*fw,
+    y: Math.random()*fh,
+    length: 50 + Math.random()*50,
+    speed: 0.5 + Math.random(),
+    angle: Math.random()*Math.PI*2
+  });
+}
+
+function animateFlyer(){
+  fctx.clearRect(0,0,fw,fh);
+  lines.forEach(line=>{
+    line.x += Math.cos(line.angle)*line.speed;
+    line.y += Math.sin(line.angle)*line.speed;
+
+    // wrap around edges
+    if(line.x<0) line.x=fw;
+    if(line.x>fw) line.x=0;
+    if(line.y<0) line.y=fh;
+    if(line.y>fh) line.y=0;
+
+    fctx.strokeStyle = 'rgba(255,0,0,0.7)';
+    fctx.lineWidth = 2;
+    fctx.beginPath();
+    fctx.moveTo(line.x, line.y);
+    fctx.lineTo(line.x + Math.cos(line.angle)*line.length, line.y + Math.sin(line.angle)*line.length);
+    fctx.stroke();
+  });
+  requestAnimationFrame(animateFlyer);
+}
+
+animateFlyer();
+
+window.addEventListener('resize', ()=>{
+  fw = flyerCanvas.width = flyerCanvas.offsetWidth;
+  fh = flyerCanvas.height = flyerCanvas.offsetHeight;
+});</script>
+</body>
+</html>
